@@ -1,0 +1,34 @@
+# secrets
+.env
+.env.*
+!.env.example
+# node
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+# data & large files (use Google Drive + download scripts)
+data/raw/
+data/interim/
+data/processed/
+*.parquet
+*.pdf
+*.zip
+*.faiss
+!docs/**/*.pdf
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+# logs
+*.log

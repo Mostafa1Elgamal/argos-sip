@@ -1,0 +1,8 @@
+# Replace the placeholders with real GitHub usernames BEFORE enabling "Require review from Code Owners".
+# A PR touching these folders automatically requests a review from these people.
+*                 @BE1-username
+/apps/api/        @BE1-username @BE2-username
+/apps/web/        @FE1-username @FE2-username
+/services/ai/     @AI1-username @AI2-username
+/data/            @DA1-username @DA2-username
+/docs/            @BE1-username
