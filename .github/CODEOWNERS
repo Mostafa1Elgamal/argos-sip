@@ -2,7 +2,7 @@
 # A PR touching these folders automatically requests a review from these people.
 *                 @Mostafa1Elgamal
 /apps/api/        @Mostafa1Elgamal @ShahdElgendy16
-/apps/web/        @ @MarGoFouad
+/apps/web/        @moazekhaleddev-pixel @MarGoFouad
 /services/ai/     @AI1-username @shahendafarag
 /data/            @assemessam028-glitch @JanaShahin11
 /docs/            @BE1-username
