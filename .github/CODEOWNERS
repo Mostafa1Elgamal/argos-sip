@@ -1,8 +1,10 @@
-# Replace the placeholders with real GitHub usernames BEFORE enabling "Require review from Code Owners".
-# A PR touching these folders automatically requests a review from these people
-*                 @Mostafa1Elgamal
-/apps/api/        @Mostafa1Elgamal @ShahdElgendy16
-/apps/web/        @moazekhaleddev-pixel @MarGoFouad
-/services/ai/     @AI1-username @shahendafarag
-/data/            @assemessam028-glitch @JanaShahin11
-/docs/            @Mostafa1Elgamal @assemessam028-glitch @JanaShahin11
+# Default fallback
+*                       @Mostafa1Elgamal @ShahdElgendy16
+
+/apps/api/              @Mostafa1Elgamal @ShahdElgendy16
+/apps/web/              @moazekhaleddev-pixel @MarGoFouad
+/services/ai/           @<AI1-username> @shahendafarag
+/data/                  @assemessam028-glitch @JanaShahin11
+/docs/                  @Mostafa1Elgamal @ShahdElgendy16
+/docs/api-contract.md   @Mostafa1Elgamal @ShahdElgendy16
+/docs/design/           @<UI1-username> @<UI2-username>
