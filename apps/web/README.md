@@ -1,16 +1,111 @@
-# React + Vite
+# Argos_SIP — Front-End
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The front-end web application for **Argos_SIP**, an automated academic research paper and citation verification platform.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Overview
 
-## React Compiler
+Argos_SIP helps reviewers automatically analyze academic papers, validate citations, and track verification states in real time.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+This directory contains the client-side application responsible for:
 
-## Expanding the ESLint configuration
+- Uploading and submitting academic papers for verification.
+- Displaying real-time processing states and progress updates.
+- Presenting structured verification reports and citation checks.
+- System adminstration dashboard
+- Communicating with the Back-end REST APIs and AI verification services.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## Tech Stack
+
+- **Framework:** React (with Vite)
+- **Routing:** React Router
+- **Server State & Data Fetching:** TanStack React Query
+- **Client State Management:** Redux Toolkit / Context API _(update as used)_
+- **Forms & Validation:** React Hook Form
+- **Styling:** Tailwind CSS _(or styled-components)_
+- **React-pdf** For pdf display and highlights handling
+
+---
+
+## Architecture & Folder Structure
+
+The project follows a clean, unidirectional data flow (`services` → `hooks` → `UI components`):
+
+```text
+src/
+├── services/   # REST API calls and schema handlers
+├── hooks/             # Custom React Query & state hooks
+├── ui/        # Reusable UI components
+├── features/          # Feature-based modules (auth, upload, reports, etc.)
+├── pages/             # Route-level page components
+└── utils/ # Helper functions and constants
+└── contexts/  context api custom providers and hooks
+
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (v18+ recommended)
+- npm or yarn
+
+### Installation
+
+1. **Clone the repository:**
+
+   ```bash
+   git clone <REPO_URL>
+   cd <REPO_FOLDER_NAME>
+   ```
+
+2. **Install dependencies:**
+
+   ```bash
+   npm install
+   ```
+
+3. **Environment Variables:**
+   Create a `.env` file in the root directory and configure the required variables:
+
+   ```env
+   VITE_API_BASE_URL=http://localhost:<PORT>/api
+   ```
+
+4. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
+
+---
+
+## Available Scripts
+
+| Command           | Description                           |
+| :---------------- | :------------------------------------ |
+| `npm run dev`     | Starts the Vite development server    |
+| `npm run build`   | Builds the application for production |
+| `npm run preview` | Previews the production build locally |
+| `npm run lint`    | Runs ESLint to check code quality     |
+
+---
+
+## Team & Collaboration
+
+Argos_SIP is a multidisciplinary graduation project organized into separate repositories per discipline under our GitHub Organization:
+
+- **Front-End:** React web interface
+- **Back-End:** REST APIs & database management
+- **AI Team:** Automated paper & citation verification engine
+- **UI/UX:** Design system and prototypes
+
+---
+
+## License
+
+This project is developed as part of our fourth-year Computer Science graduation project.
