@@ -23,14 +23,16 @@ licensing conditions, and proposed data schemas.
 | Source | Tanzil Project |
 | Language | Arabic |
 | Content | Quran text |
-| Expected Coverage | 114 surahs, 6236 ayahs |
+| Coverage | 114 surahs, 6236 ayahs |
+| Text Edition | Simple |
 | Text Version | 1.1 (February 2021) |
+| Selected Variant | With pause marks, sajdah signs, and tatweel |
 | Access | Direct download |
 | License | Creative Commons Attribution 3.0 |
 | Source URL | https://tanzil.net/download/ |
 | License URL | https://tanzil.net/docs/Text_License |
 | Metadata URL | https://tanzil.net/docs/Quran_Metadata |
-| Review Date | 2026-12-22 |
+| Review Date | 2026-12-24 |
 
 ### 2.2 Usage Restrictions
 
@@ -38,40 +40,308 @@ licensing conditions, and proposed data schemas.
 - Clearly attribute the text to the Tanzil Project.
 - Include a link to the official Tanzil website.
 - Retain the original copyright notice.
+- Preserve source edition and version information.
+- Keep metadata licensing separate from Quran text licensing.
+- Review the applicable conditions before integrating
+  the dataset into the AI retrieval pipeline.
+
+Verbatim copying and redistribution are permitted under
+the published Tanzil text license and its stated conditions.
+
+The original Quran text must not be modified.
 
 ### 2.3 Suitability for Argos-SIP
 
-Tanzil is a candidate reference source for verifying
-Quranic quotations and verse references in Arabic
-academic papers.
+Tanzil is the preferred candidate reference source for
+verifying Quranic quotations and verse references in
+Arabic academic papers.
 
-### 2.4 Local Dataset Validation
+Potential applications include:
+
+- Quranic quotation identification.
+- Verse reference verification.
+- Surah and ayah attribution.
+- Citation matching.
+- Quranic reference retrieval.
+
+The original Quran text must be preserved throughout
+storage, retrieval, display, and citation.
+
+### 2.4 Existing Dataset Validation
 
 | Property | Result |
 |---|---|
 | File Name | quran-simple.txt |
 | Format | Pipe-delimited TXT |
 | Encoding | UTF-8 |
-| Text Edition | Simple |
+| File Size | 1353105 bytes |
+| Edition | Simple |
 | Version | 1.1 |
-| Total Verses | 6236 |
 | Total Surahs | 114 |
+| Total Ayahs | 6236 |
 | Duplicate Verse IDs | 0 |
 | Empty Verse Texts | 0 |
 | Copyright Notice | Present |
 | Declared License | CC BY 3.0 |
+| Structural Validation | Passed |
 
-The dataset contains verse identifiers and Quran text.
-Surah names are not included in the current file.
-Official Tanzil metadata is required to enrich
-the dataset with surah names.
+SHA-256:
 
-### 2.5 Remaining Checks
+`c8c2ea9e004cf3f4b7afc5ba00de859556f4ed09bd9cf5d1bc79e877406ef678`
 
-- Verify verse counts against official Quran metadata.
-- Verify text integrity against the official release.
-- Verify metadata licensing.
-- Confirm the proposed schema with AI-2.
+The existing dataset contains surah identifiers,
+ayah identifiers, and original Quran verse text.
+
+Surah names are not included as separate fields
+in the original text file.
+
+### 2.5 Automated Acquisition
+
+| Property | Details |
+|---|---|
+| Acquisition Script | scripts/da04/fetch_tanzil.py |
+| Acquisition Method | HTTP GET |
+| Download Endpoint | https://tanzil.net/pub/download/index.php |
+| Download Date | 2026-12-24 |
+| Quran Type | Simple |
+| Output Type | txt-2 |
+| Pause Marks | Enabled |
+| Sajdah Signs | Enabled |
+| Tatweel | Enabled |
+| Terms Acceptance | Required at runtime |
+| Output Format | Pipe-delimited TXT |
+| Encoding | UTF-8 |
+
+The acquisition script downloads the Quran text
+directly from the official Tanzil source.
+
+The downloaded file is preserved byte-for-byte,
+including the original copyright notice.
+
+The script performs structural validation and
+calculates SHA-256 checksums.
+
+All downloaded files are retained outside the
+Git repository.
+
+### 2.6 Initial Download Comparison
+
+The first automated download used an HTTP POST request.
+
+Although the downloaded file contained all 6236 verses,
+it did not include the optional marks present in the
+existing local dataset.
+
+| Property | Existing File | Initial Download |
+|---|---:|---:|
+| File Size (bytes) | 1353105 | 1338090 |
+| Surahs | 114 | 114 |
+| Ayahs | 6236 | 6236 |
+| Edition | Simple | Simple |
+| Version | 1.1 | 1.1 |
+
+#### Text Comparison Results
+
+| Property | Result |
+|---|---:|
+| Exactly Matching Verses | 3228 |
+| Verses with Formatting Differences | 3008 |
+| Missing Verse IDs | 0 |
+| Additional Verse IDs | 0 |
+| Pause Marks Difference | 4364 |
+| Sajdah Signs Difference | 15 |
+| Tatweel Characters Difference | 939 |
+| Additional Spaces | 4379 |
+| Matching Verses After Comparison-Only Screening | 6236 |
+
+All verse records matched after ignoring the identified
+optional marks and whitespace differences for comparison
+purposes only.
+
+Neither original file was modified.
+
+The acquisition configuration was subsequently updated
+to use an HTTP GET request with the required marks enabled.
+
+### 2.7 Final Selected Dataset Validation
+
+| Property | Result |
+|---|---|
+| File Name | quran-simple-v1.1-with-marks.txt |
+| Source | Official Tanzil Project |
+| Acquisition Method | HTTP GET |
+| Download Date | 2026-12-24 |
+| Edition | Simple |
+| Version | 1.1 |
+| Format | Pipe-delimited TXT |
+| Encoding | UTF-8 |
+| File Size | 1353105 bytes |
+| Total Surahs | 114 |
+| Total Ayahs | 6236 |
+| Duplicate Verse IDs | 0 |
+| Empty Verse Texts | 0 |
+| Invalid Lines | 0 |
+| Copyright Notice | Present |
+| Valid Surah IDs | Passed |
+| Contiguous Ayah IDs | Passed |
+| Version Verification | Passed |
+| Structural Validation | Passed |
+| Exact Match with Existing File | True |
+| Exact Match with Existing Verses | True |
+
+SHA-256:
+
+`c8c2ea9e004cf3f4b7afc5ba00de859556f4ed09bd9cf5d1bc79e877406ef678`
+
+Verse Records SHA-256:
+
+`d25401b9235ea0c77a2511b1edc5b5d28df1b3bcd0259d6657ec6e303dd8eee9`
+
+The final automated download is byte-for-byte identical
+to the previously collected local Quran file.
+
+The acquisition configuration discrepancy has been
+resolved successfully.
+
+No manual modifications were applied.
+
+The existing local Quran dataset has therefore been
+verified against the official Tanzil download.
+
+### 2.8 Official Quran Metadata
+
+| Property | Details |
+|---|---|
+| Source | Tanzil Project |
+| Acquisition Script | scripts/da04/fetch_tanzil_metadata.py |
+| File Name | quran-data.xml |
+| Published Version | 1.0 |
+| Format | XML |
+| Encoding | UTF-8 |
+| File Size | 77234 bytes |
+| Download Date | 2026-12-24 |
+| Source URL | https://tanzil.net/docs/Quran_Metadata |
+| Download URL | https://tanzil.net/res/text/metadata/quran-data.xml |
+
+Quran metadata provides structural and bibliographic
+information required to enrich Quran verse records.
+
+#### Available Surah Metadata Fields
+
+| Field | Description |
+|---|---|
+| index | Surah identifier |
+| name | Arabic surah name |
+| tname | Transliterated surah name |
+| ename | English surah name |
+| ayas | Number of ayahs |
+| start | Starting verse offset |
+| order | Revelation order |
+| rukus | Number of sections |
+| type | Meccan or Medinan classification |
+
+Additional metadata includes information about Quran
+divisions, page references, and sajdah locations.
+
+#### Metadata Validation
+
+| Property | Result |
+|---|---|
+| Total Surahs | 114 |
+| Total Ayahs | 6236 |
+| Duplicate Surah IDs | 0 |
+| Empty Arabic Surah Names | 0 |
+| Missing Verse IDs | 0 |
+| Unexpected Verse IDs | 0 |
+| Quran Verse ID Alignment | Passed |
+| Structural Validation | Passed |
+| Explicit Rights Notice Detected | No |
+| Metadata License | Pending verification |
+
+SHA-256:
+
+`8867c1d88191472adec9db694b3cd9f135b1a2ef580574d32cf888dcb22c5c7a`
+
+The metadata identifiers were successfully matched
+against the Quran text verse identifiers.
+
+Both downloaded Quran text variants also contain
+identical sets of verse identifiers.
+
+#### Metadata License Assessment
+
+The official metadata file is publicly downloadable.
+
+However, no explicit rights notice was detected in
+the XML file by the validation script.
+
+The Quran text license must not automatically be
+assigned to the metadata file.
+
+Metadata-specific redistribution and production usage
+permissions remain pending verification.
+
+### 2.9 License and Usage Assessment
+
+| Usage | Assessment |
+|---|---|
+| Quran Text License | CC BY 3.0 with published Tanzil conditions |
+| Local Storage | Permitted under applicable terms |
+| Verbatim Redistribution | Permitted subject to attribution and notice retention |
+| Text Modification | Not allowed under Tanzil's stated terms |
+| Commercial Application Use | Subject to compliance with applicable license terms |
+| Metadata Redistribution | Pending separate verification |
+| Search Indexing | Pending implementation compliance review |
+| Embeddings | Pending compliance review |
+| External LLM Processing | Pending compliance review |
+| Production Adoption | Pending AI-2 approval |
+
+Original source attribution and copyright notices
+must be retained.
+
+The original Quran text must remain unchanged.
+
+### 2.10 Final Source Decision
+
+| Property | Decision |
+|---|---|
+| Preferred Quran Source | Tanzil Project |
+| Selected Edition | Simple 1.1 |
+| Selected Variant | With marks |
+| Existing Dataset | Retain |
+| Reference File | quran-simple-v1.1-with-marks.txt |
+| Metadata Source | Official Tanzil Quran Metadata |
+| Metadata Format | XML |
+| Proposed Structured Format | JSONL |
+| Alternative Source | Official Tanzil text releases |
+| Technical Validation | Passed |
+| Automated Acquisition | Completed |
+| Existing Dataset Integrity | Verified |
+| Metadata License Clearance | Pending |
+| AI-2 Approval | Pending |
+
+The existing Quran dataset does not require replacement
+because it is identical to the selected official
+Tanzil download.
+
+Tanzil Simple 1.1 is recommended as the primary candidate
+for Quranic quotation and verse reference verification
+in Argos-SIP.
+
+### 2.11 Remaining Checks
+
+- Confirm metadata-specific licensing conditions.
+- Review search indexing and AI processing compliance.
+- Confirm the proposed Quran Schema with AI-2.
+- Obtain AI-2 approval before production adoption.
+
+### 2.12 References
+
+- https://tanzil.net/download/
+- https://tanzil.net/docs/Text_License
+- https://tanzil.net/docs/Quran_Metadata
+- https://tanzil.net/docs/Quran_Text_Types
+- https://creativecommons.org/licenses/by/3.0/
 
 ## 3. Hadith Data Sources
 
@@ -230,10 +500,10 @@ Collection names are derived from directory names.
 |---|---|
 | Declared Database License | ODbL 1.0 |
 | Declared Content License | DbCL 1.0 |
-| Commercial Use | Allowed under declared licenses, subject to verified rights |
-| Local Storage | Subject to verified rights |
-| Modification | Subject to applicable license conditions |
-| Redistribution | Subject to attribution and applicable share-alike obligations |
+| Commercial Use | Not cleared; subject to verified upstream rights |
+| Local Storage | Subject to applicable rights; candidate evaluation only |
+| Modification | Subject to verified rights and applicable license conditions |
+| Redistribution | Not approved until upstream rights are verified |
 | Search Indexing | Pending compliance review |
 | Embeddings | Pending compliance review |
 | External LLM Processing | Pending compliance review |
@@ -325,6 +595,130 @@ rights and applicable license obligations are confirmed.
 - https://opendatacommons.org/licenses/odbl/1-0/
 - https://opendatacommons.org/licenses/dbcl/1-0/
 - https://awesome.ecosyste.ms/projects/github.com%2Fceefour%2Fhadith-islamware
+
+### 3.13 Automated HadeethEnc Acquisition and Validation
+
+| Property | Result |
+|---|---|
+| Acquisition Script | scripts/da04/fetch_hadeethenc.py |
+| Acquisition Method | HTTP GET |
+| Download URL | https://hadeethenc.com/ar/browse/download/ar/csv |
+| Download Date | 2026-12-24 |
+| File Name | HadeethEnc.com_ar-v1.8.0.csv |
+| Version | 1.8.0 |
+| Source Last Update | 2026-10-14 |
+| Format | CSV |
+| Encoding | UTF-8 |
+| File Size | 10451301 bytes |
+| Total Records | 3582 |
+| Total Columns | 9 |
+| Invalid Rows | 0 |
+| Empty IDs | 0 |
+| Duplicate IDs | 0 |
+| Empty Hadith Texts | 0 |
+| Empty Word Meanings | 135 |
+| Empty Benefits | 1 |
+| Source Metadata | Present |
+| Exact Match with Existing File | True |
+| Structural Validation | Passed |
+| Rights Status | Pending review |
+
+SHA-256:
+
+`81d58b15f67efe56a8e12dd274953019ad643e13b28500978c33bd6ecdcfed74`
+
+The Arabic HadeethEnc dataset was downloaded directly
+from the official publisher using an automated script.
+
+The downloaded file is byte-for-byte identical
+to the existing local dataset.
+
+Original content and source metadata are preserved
+without modification.
+
+Missing optional word meanings and benefits do not
+invalidate the corresponding hadith records.
+
+HadeethEnc remains a supplementary candidate source
+for hadith explanations, authenticity grades,
+and attribution verification.
+
+It does not establish complete coverage of the
+nine required hadith collections.
+
+Production ingestion and RAG usage remain pending
+rights verification and AI-2 approval.
+
+### 3.14 Open-Hadith-Data Reproducible Acquisition and Validation
+
+| Property | Details |
+|---|---|
+| Script | scripts/da04/fetch_open_hadith.py |
+| Source | Open-Hadith-Data |
+| Acquisition Mode | Existing local archive |
+| Archive | Open-Hadith-Data-master.zip |
+| Reference Commit | 1515f6cba21efed20d8916bf55acef1dffa0d2d5 |
+| Archive Size | 39846487 bytes |
+| SHA-256 | ef57c9ed193386bc338bfa66975adbe0edce557b5c1c3c766e997cac3ba28e35 |
+| Existing Archive Match | Passed |
+| Collections | 9 |
+| CSV Files | 18 |
+| Records per Text Variant | 62169 |
+| Encoding | UTF-8 |
+| Invalid Rows | 0 |
+| Empty IDs | 0 |
+| Duplicate IDs within Collections and Variants | 0 |
+| Empty Hadith Texts | 0 |
+| ID Alignment between Variants | Passed |
+| Collections with Elaboration | 7 |
+| License File | Present |
+| Declared Database License | ODbL 1.0 |
+| Declared Content License | DbCL 1.0 |
+| Upstream Rights | Unresolved |
+| Structural Validation | Passed |
+| Production Ingestion | Not approved |
+| Review Date | 2026-12-24 |
+
+#### Reproducible Download
+
+The acquisition script supports an optional download
+from a pinned repository commit.
+
+Download URL:
+https://github.com/mhashim6/Open-Hadith-Data/archive/1515f6cba21efed20d8916bf55acef1dffa0d2d5.zip
+
+The archive commit identifier matches the reference commit.
+
+Local archive validation was executed successfully.
+The remote download mode has been implemented but
+has not been executed or verified.
+
+Remote acquisition remains subject to rights review
+and project approval.
+
+#### Validation Report
+
+open_hadith_validation_report.json
+
+The validation report includes collection-level
+record counts, archive checksum, CSV structure,
+identifier uniqueness, text availability,
+and alignment between text variants.
+
+#### Final Assessment
+
+- All nine required collections are represented.
+- Structural validation passed for all collections.
+- The original archive remains unchanged.
+- The dataset matches the previously evaluated archive.
+- Collection completeness against authoritative editions
+  remains unverified.
+- Collection-specific numbering remains unverified.
+- Upstream content rights remain unresolved.
+- RAG ingestion, embeddings, and redistribution
+  are not approved.
+- AI-2 review and approval remain pending.
+- Raw datasets are retained outside the Git repository.
 
 
 ## 4. Egyptian Legal Data Sources
@@ -432,9 +826,10 @@ search in Arabic academic research.
 | License Metadata | Present in README.md |
 | Standalone License File | Not found |
 | Original Data Sources | Not documented |
-| Commercial Use | Allowed under MIT, subject to verified rights |
-| Modification | Allowed under applicable MIT terms |
-| Redistribution | Subject to applicable rights and license notices |
+| Commercial Use | Not cleared; subject to the scope of MIT and verified upstream rights |
+| Modification | Subject to verified rights and applicable license conditions |
+| Redistribution | Not approved until original sources and applicable rights are verified |
+| Local Storage | Subject to applicable rights; candidate evaluation only |
 | Search Indexing | Pending compliance review |
 | Embeddings | Pending compliance review |
 | External LLM Processing | Pending compliance review |
@@ -445,6 +840,13 @@ and permission notices must be retained.
 
 The original sources and the authority to license
 all dataset contents require further verification.
+
+The declared MIT license does not independently
+establish permission to reuse all upstream content.
+
+Official legislative texts, database compilation,
+editorial material, and third-party annotations
+must be assessed separately.
 
 ### 4.6 Egyptian Legal Text Copyright Assessment
 
@@ -722,6 +1124,110 @@ new dataset text.
 - Do not automatically replace existing files
   based on matching titles or law numbers.
 
+### 4.12 Egyptian Laws Reproducible Acquisition and Validation
+
+| Property | Details |
+|---|---|
+| Script | scripts/da04/fetch_egyptian_laws.py |
+| Source | Sukuna404/egyptian_laws_dataset |
+| Acquisition Mode | Existing local file |
+| Reference Commit | 1c6b810d1cec03044c53634da63a51f0eb2fc7b3 |
+| File Name | train-00000-of-00001.parquet |
+| Format | Parquet |
+| File Size | 8022984 bytes |
+| SHA-256 | f515981169f1802f282a0e24000a937b6ebd35ff105f3555b4d693dc11c83bc1 |
+| Reference File Match | Passed |
+| Total Records | 479 |
+| Total Columns | 4 |
+| Empty Law Names | 0 |
+| Empty Law Texts | 0 |
+| Empty IDs | 0 |
+| Duplicate IDs | 0 |
+| Duplicate Law Names | 0 |
+| Unique Texts | 474 |
+| Duplicate Texts | 5 |
+| Duplicate Text Groups | 5 |
+| Token Count Matches | 449 |
+| Token Count Mismatches | 30 |
+| Invalid Token Values | 0 |
+| Structural Validation | Passed |
+| Declared Dataset License | MIT |
+| Upstream Rights | Unresolved |
+| Official Source Verification | Pending |
+| Legal Currency Verification | Pending |
+| Production Ingestion | Not approved |
+| Review Date | 2026-12-24 |
+
+#### Reproducible Download
+
+Source URL:
+https://huggingface.co/datasets/Sukuna404/egyptian_laws_dataset
+
+Pinned Download URL:
+https://huggingface.co/datasets/Sukuna404/egyptian_laws_dataset/resolve/1c6b810d1cec03044c53634da63a51f0eb2fc7b3/data/train-00000-of-00001.parquet
+
+The acquisition script supports downloading the
+dataset from a fixed repository commit.
+
+The existing local file matches the SHA-256
+checksum published by the source repository.
+
+Local validation was executed successfully.
+Remote download mode has been implemented but
+has not been executed or verified.
+
+Remote acquisition remains subject to rights
+review and project approval.
+
+#### Token Column Validation
+
+The provided token counts were compared against
+whitespace-based word counts.
+
+- Matching records: 449 (93.74%).
+- Mismatching records: 30 (6.26%).
+- Invalid token values: 0.
+
+The original tokenization method remains unverified.
+
+The tokens column must not be treated as an
+authoritative LLM token count.
+
+#### Duplicate Text Assessment
+
+The dataset contains 479 records and 474 unique
+exact text values.
+
+Five duplicate text groups were identified.
+
+Duplicate texts must be reviewed against law names,
+official references, and amendment histories before
+deduplication.
+
+No original records were removed or modified.
+
+#### Validation Report
+
+egyptian_laws_validation_report.json
+
+#### Final Assessment
+
+- Structural validation passed.
+- Dataset identity and reference checksum verified.
+- All required original fields are present.
+- The original dataset remains unchanged.
+- The declared MIT license is documented.
+- Upstream content rights remain unresolved.
+- Official legal references and amendments require
+  further verification.
+- Current legal validity has not been established.
+- The 479 records must not be interpreted as 479
+  distinct and currently effective laws.
+- Deduplication requires further review.
+- Production ingestion and redistribution remain
+  pending approval.
+- Raw datasets are retained outside the Git repository.
+- AI-2 review and approval remain pending.
 
 ## 5. OpenITI Catalog
 
@@ -893,6 +1399,18 @@ References:
 - https://old.shamela.ws/index.php/page/official
 - https://old.shamela.ws/index.php/page/about-shamela
 
+#### Evaluation Status
+
+Al-Mabsut is a candidate primary reference for
+Hanafi jurisprudence in Argos-SIP.
+
+Structural validation has passed.
+
+Textual completeness, upstream redistribution
+rights, RAG compliance, and AI-2 approval
+remain pending.
+
+
 ### 5.7 Additional Hanafi Source: Bada'i al-Sana'i
 
 | Property | Details |
@@ -987,59 +1505,6 @@ The dataset has passed structural validation.
 Full textual completeness, upstream redistribution
 rights, RAG compliance, and AI-2 approval
 remain pending.
-
-#### Evaluation Status
-
-Al-Mabsut is a candidate primary reference for
-Hanafi jurisprudence in Argos-SIP.
-
-Structural validation has passed.
-
-Textual completeness, upstream redistribution
-rights, RAG compliance, and AI-2 approval
-remain pending.
-
-#### Proposed Additional Books
-
-| Book | Author | School | Status |
-|---|---|---|---|
-| Al-Mabsut | Al-Sarakhsi | Hanafi | Candidate |
-| Badai al-Sanai | Al-Kasani | Hanafi | Candidate |
-| Al-Hidaya | Al-Marghinani | Hanafi | Candidate |
-| Al-Majmu Sharh al-Muhadhdhab | Al-Nawawi | Shafii | Candidate |
-| Al-Mughni | Ibn Qudama | Hanbali | Candidate |
-
-#### Proposed Collection Coverage
-
-| School | Current Books | Proposed Books |
-|---|---:|---:|
-| Hanafi | 0 | 3 |
-| Maliki | 3 | 3 |
-| Shafii | 2 | 3 |
-| Hanbali | 2 | 3 |
-| Total | 7 | 12 |
-
-#### Selection Criteria
-
-- Relevance to Arabic academic research.
-- Representation of different jurisprudential schools.
-- Coverage of worship, transactions, and family law.
-- Availability of reliable bibliographic metadata.
-- Availability of page and chapter references.
-- Verifiable digital text provenance and licensing.
-- Compatibility with the proposed AI retrieval pipeline.
-
-The proposed expansion is intended to improve
-initial reference coverage.
-
-It does not establish exhaustive coverage of
-Islamic jurisprudence.
-
-All additional books require edition verification
-and license review before production adoption.
-
-Future expansion should be guided by references
-observed in the project's academic paper samples.
 
 ### 5.8 Additional Hanafi Source: Al-Hidaya
 
@@ -1308,6 +1773,29 @@ These may include:
 The corpus remains subject to data validation,
 licensing review, and AI-2 approval.
 
+#### Selection Criteria
+
+- Relevance to Arabic academic research.
+- Representation of different jurisprudential schools.
+- Coverage of worship, transactions, and family law.
+- Availability of reliable bibliographic metadata.
+- Availability of page and chapter references.
+- Verifiable digital text provenance and licensing.
+- Compatibility with the proposed AI retrieval pipeline.
+
+The proposed expansion is intended to improve
+initial reference coverage.
+
+It does not establish exhaustive coverage of
+Islamic jurisprudence.
+
+All additional books require edition verification
+and license review before production adoption.
+
+Future expansion should be guided by references
+observed in the project's academic paper samples.
+
+
 
 ### 5.12 License and Usage Assessment
 
@@ -1375,6 +1863,131 @@ and data quality issues are resolved.
 - RAG usage compliance: Pending.
 - AI-2 approval: Pending.
 
+### 5.13 OpenITI Catalog Reproducible Acquisition and Validation
+
+| Property | Details |
+|---|---|
+| Script | scripts/da04/fetch_openiti_catalog.py |
+| Source | OpenITI |
+| Release Version | 2025.1.9 |
+| Release DOI | 10.5281/zenodo.17767721 |
+| Acquisition Mode | Official remote download |
+| File Name | OpenITI_metadata_2025-1-9.tsv |
+| Format | TSV |
+| Encoding | UTF-8 |
+| File Size | 12092756 bytes |
+| MD5 | cb2226f64264efa964df9ef659d40199 |
+| SHA-256 | 10a025fcfc1bf96d218096f0dfe1d9416f9ff277f092c42622cb012cc4da2a61 |
+| Official MD5 Match | Passed |
+| Existing Reference File Match | Passed |
+| Total Records | 14107 |
+| Total Columns | 27 |
+| Unique Version URIs | 14107 |
+| Duplicate Version URIs | 0 |
+| Missing Version URIs | 0 |
+| Unique Non-empty Book URIs | 9108 |
+| Arabic-only Records | 13368 |
+| Arabic Unique Non-empty Book URIs | 8756 |
+| Primary Versions | 9539 |
+| Secondary Versions | 4568 |
+| Invalid Rows | 0 |
+| Invalid Date Formats | 0 |
+| Invalid Length Values | 0 |
+| Structural Validation | Passed |
+| Declared Corpus License | CC BY-NC-SA 4.0 |
+| Metadata-specific Rights | Pending verification |
+| Upstream Text Rights | Item-level review required |
+| Production Ingestion | Not approved |
+| Review Date | 2026-12-24 |
+
+#### Reproducible Download
+
+Official Release URL:
+https://zenodo.org/records/17767721
+
+Release DOI URL:
+https://doi.org/10.5281/zenodo.17767721
+
+Direct Download URL:
+https://zenodo.org/records/17767721/files/OpenITI_metadata_2025-1-9.tsv?download=1
+
+The official metadata catalog was successfully
+downloaded using the acquisition script.
+
+Both the published MD5 checksum and the previously
+evaluated SHA-256 checksum were matched successfully.
+
+The acquisition process is reproducible using the
+specified OpenITI release.
+
+Only the metadata catalog was downloaded.
+The complete OpenITI text corpus was not downloaded.
+
+#### Language Distribution
+
+| Language Category | Records |
+|---|---:|
+| Arabic only | 13368 |
+| Persian only | 679 |
+| Other and multilingual records | 60 |
+| Total | 14107 |
+
+Arabic-only records represent approximately 94.76%
+of the complete catalog.
+
+Multilingual records containing Arabic are not
+included in the Arabic-only subset count.
+
+#### Metadata Completeness
+
+| Field | Missing in Full Catalog | Missing in Arabic-only Subset |
+|---|---:|---:|
+| author_ar | 724 | 235 |
+| title_ar | 1038 | 536 |
+| date | 433 | 48 |
+| book | 428 | 45 |
+
+Missing metadata values must not be inferred
+without independent supporting evidence.
+
+The original date field must be preserved.
+
+Its interpretation as an exact author death year
+requires additional bibliographic verification.
+
+#### Identifier Strategy
+
+- Use version_uri as the unique digital version identifier.
+- Use book to group different versions of the same work.
+- Preserve the original language and status fields.
+- Distinguish primary and secondary versions.
+- Preserve missing metadata as null in derived records.
+- Do not treat every version as a separate book.
+- Do not merge different versions automatically.
+
+#### Validation Report
+
+openiti_catalog_validation_report.json
+
+#### Final Assessment
+
+- Official scripted acquisition completed successfully.
+- Release identity and file integrity verified.
+- Structural validation passed.
+- The catalog contains bibliographic metadata for
+  multiple languages and digital text versions.
+- Arabic-only records have been counted separately.
+- Missing bibliographic fields are documented.
+- The original metadata file remains unchanged.
+- The catalog is a candidate bibliographic reference
+  source for Argos-SIP.
+- Metadata-specific reuse rights remain pending.
+- Individual text versions require separate
+  provenance and licensing review.
+- Production ingestion and RAG usage remain
+  subject to rights review and project approval.
+- Raw datasets are retained outside the Git repository.
+- AI-2 review and approval remain pending.
 
 ## 6. Academic Research Data Sources
 
@@ -2144,6 +2757,23 @@ stored in the repository.
 The refill script supports incremental output, duplicate
 prevention, and automatic connection retries.
 
+#### Topic-Based Acquisition Filters
+
+| Category | OpenAlex Topic IDs |
+|---|---|
+| Sharia | T13646, T13815, T10794, T11365 |
+| Law | T13096, T14493, T13376, T13842, T12767, T12895, T12339 |
+| Language | ar |
+| Work Type | article |
+| Abstract Availability | Required |
+| Pagination | Cursor-based |
+
+Topic-based filtering supports automated
+candidate discovery but does not guarantee
+topical relevance.
+
+Manual relevance evaluation remains pending.
+
 #### Language Screening
 
 The proposed screening criteria are:
@@ -2252,27 +2882,444 @@ The corpus is retained locally outside the Git repository.
 Production adoption and content redistribution remain
 pending until the remaining review requirements are met.
 
+#### AI-Assisted Topical Relevance Evaluation
+
+| Property | Details |
+|---|---|
+| Sampling Script | scripts/da04/prepare_openalex_relevance_sample.py |
+| Validation Script | scripts/da04/validate_openalex_relevance.py |
+| Candidate Corpus Size | 10000 |
+| Sample Size | 40 |
+| Sample Percentage | 0.4% |
+| Sampling Method | Stratified random sampling |
+| Random Seed | 42 |
+| Sharia Sample | 20 |
+| Law Sample | 20 |
+| Review Method | AI-assisted title and abstract evaluation |
+| Review Date | 2026-12-24 |
+
+#### Relevance Results
+
+| Classification | Sharia | Law | Total |
+|---|---:|---:|---:|
+| Relevant | 9 | 17 | 26 |
+| Partially Relevant | 5 | 2 | 7 |
+| Irrelevant | 4 | 0 | 4 |
+| Unclear | 2 | 1 | 3 |
+| Total | 20 | 20 | 40 |
+
+| Metric | Result |
+|---|---:|
+| Overall Relevance | 65% |
+| Relevant or Partially Relevant | 82.5% |
+| Sharia Relevance | 45% |
+| Law Relevance | 85% |
+
+#### Observed Limitations
+
+- Some Sharia candidates concern unrelated political
+  and historical topics.
+- Some records contain incomplete or corrupted abstracts.
+- Non-Arabic content written in Arabic script may
+  pass the current language screening.
+- Some records contain website boilerplate.
+- Cross-category academic topics require further review.
+- Sharia topic filtering requires additional refinement.
+
+#### Evaluation Decision
+
+The AI-assisted pilot relevance evaluation has
+been completed successfully for all 40 sampled records.
+
+The results indicate that automated topic and
+language filtering alone are insufficient for
+final corpus approval.
+
+The sample is exploratory and does not establish
+the relevance of the entire 10000-record corpus.
+
+Independent domain-expert review and additional
+filter refinement remain recommended.
+
+The original candidate corpus remains unchanged.
+
+Abstract rights verification and production
+ingestion approval remain pending.
+
+#### Output Report
+
+openalex_relevance_report.json
+
+### 6.27 Crossref EKB Reproducible Acquisition and Validation
+
+| Property | Details |
+|---|---|
+| Script | scripts/da04/fetch_crossref.py |
+| Source | Crossref REST API |
+| DOI Prefix | 10.21608 |
+| Experiment Type | Metadata pilot |
+| Authentication | Not required |
+| Successful Queries | 4 |
+| Failed Queries | 0 |
+| Total Retrieved Records | 198 |
+| Unique Records | 195 |
+| Duplicate Hits Removed | 3 |
+| Duplicate Output DOIs | 0 |
+| Missing DOI Hits | 0 |
+| Unexpected Prefix Hits | 0 |
+| Empty Titles | 0 |
+| Records with Abstracts | 97 |
+| Records without Abstracts | 98 |
+| Arabic-looking Titles | 172 |
+| Arabic-looking Abstracts | 72 |
+| Records with Reported License URLs | 0 |
+| Records without Reported License URLs | 195 |
+| Full-text Links Reported | 169 |
+| Output Format | JSONL |
+| Output File Size | 229904 bytes |
+| SHA-256 | 4c576d6ece50aeaf62c3c0fcb5d8c659776b906a97c02d2f44b276db3bb1ced3 |
+| Abstract Text Saved | No |
+| Full Text Downloaded | No |
+| Production Ingestion | Not approved |
+| Review Date | 2026-12-24 |
+
+#### Acquisition Method
+
+API Endpoint:
+https://api.crossref.org/prefixes/10.21608/works
+
+The acquisition script queries Crossref using the
+EKB-associated DOI prefix and journal-article filter.
+
+Two Arabic bibliographic search queries were used.
+
+Each query was executed in two modes:
+
+- General bibliographic search.
+- Search restricted to records containing abstracts.
+
+A maximum of 50 records per query was requested.
+
+#### Query Results
+
+| Category | Query Mode | Matching Results | Retrieved |
+|---|---|---:|---:|
+| Sharia | General | 10509 | 50 |
+| Sharia | Has Abstract | 195 | 48 |
+| Law | General | 6512 | 50 |
+| Law | Has Abstract | 92 | 50 |
+
+The search result counts may overlap and must not
+be combined as a unique corpus size.
+
+Search results require manual topical relevance
+evaluation.
+
+The pilot uses abstract-targeted queries and is
+not representative of overall abstract availability
+across EKB publications.
+
+#### Language Distribution
+
+| Language Metadata | Records |
+|---|---:|
+| Arabic | 194 |
+| English | 1 |
+| Total | 195 |
+
+Arabic script screening identified 172 titles
+and 72 abstracts as likely Arabic.
+
+Language metadata and script-based screening
+are distinct validation methods.
+
+Script-based screening does not independently
+establish linguistic quality or topical relevance.
+
+#### Comparison with OpenAlex
+
+| Property | Result |
+|---|---:|
+| OpenAlex Candidate Corpus | 10000 |
+| Crossref Unique Metadata Records | 195 |
+| DOI Overlap with OpenAlex | 14 |
+| DOIs Not Found in OpenAlex Corpus | 181 |
+
+The comparison was performed using normalized DOIs.
+
+Crossref identified additional candidate academic
+works that were not found by DOI in the existing
+OpenAlex corpus.
+
+These records are supplementary metadata candidates.
+
+They have not been merged into the OpenAlex
+abstract corpus.
+
+The absence of a DOI match does not independently
+establish that a publication is unique across
+all metadata sources.
+
+#### License and Rights Assessment
+
+No explicit license URLs were reported for the
+195 unique Crossref records.
+
+The absence of license metadata does not establish
+either permission or prohibition of content reuse.
+
+Publisher-level and article-level rights require
+independent verification.
+
+Abstract availability and full-text links do not
+constitute redistribution or processing permission.
+
+The script retained bibliographic metadata and
+abstract availability indicators only.
+
+No abstract texts or full-text publications
+were saved by this pilot.
+
+#### Output Files
+
+- crossref_ekb_candidates.jsonl
+- crossref_validation_report.json
+
+#### Final Assessment
+
+- Scripted Crossref metadata acquisition completed.
+- All four API queries executed successfully.
+- DOI prefix validation passed.
+- Output DOI deduplication completed successfully.
+- DOI comparison against OpenAlex completed.
+- Crossref is suitable as a candidate supplementary
+  bibliographic and DOI verification source.
+- Abstract availability varies across records.
+- Article-level license verification remains pending.
+- Duplicate query hits retain the first retrieved
+  metadata record.
+- Topic and language relevance require further review.
+- Abstract ingestion and redistribution are not approved.
+- Raw datasets remain outside the Git repository.
+- AI-2 review and approval remain pending.
+
+### 6.28 EKB Acquisition Strategy and Automation Decision
+
+#### Source Selection Decision
+
+The Egyptian Knowledge Bank (EKB) is selected as
+a candidate publisher-level reference source for
+Egyptian academic research publications.
+
+Automated academic research discovery is implemented
+through the OpenAlex and Crossref APIs.
+
+EKB is not treated as a uniformly licensed corpus.
+
+#### Acquisition Methods
+
+| Source | Acquisition Method | Status |
+|---|---|---|
+| OpenAlex | REST API | Implemented and tested |
+| Crossref | REST API using DOI prefix 10.21608 | Implemented and tested |
+| EKB | Publisher-level article access | Restricted pending review |
+| DOAJ | Journal-level licensing reference | Reviewed |
+| Direct EKB Bulk Download | Not implemented | Permission unverified |
+
+#### Available EKB-related Candidates
+
+| Property | Result |
+|---|---:|
+| OpenAlex Candidate Abstract Corpus | 10000 |
+| OpenAlex Records with EKB-associated DOI Prefix | 2372 |
+| Crossref EKB-prefix Metadata Records | 195 |
+| Crossref DOI Overlap with OpenAlex | 14 |
+| Crossref DOIs Not Found in OpenAlex | 181 |
+
+The DOI prefix is used as an indicator of
+EKB-associated publications.
+
+It does not independently establish article
+availability, topical relevance, or usage rights.
+
+Crossref metadata candidates have not been merged
+into the OpenAlex abstract corpus.
+
+#### Implemented Acquisition Scripts
+
+- scripts/da04/fetch_openalex.py
+- scripts/da04/validate_openalex.py
+- scripts/da04/audit_openalex_language.py
+- scripts/da04/prepare_openalex_candidates.py
+- scripts/da04/refill_openalex.py
+- scripts/da04/fetch_crossref.py
+
+These scripts support automated discovery,
+metadata retrieval, Arabic language screening,
+structural validation, and DOI deduplication.
+
+#### EKB Retrieval Workflow
+
+1. Discover academic research through OpenAlex.
+2. Retrieve supplementary metadata through Crossref.
+3. Normalize and compare DOI identifiers.
+4. Identify EKB-associated publications.
+5. Locate the original publisher article page.
+6. Review DOAJ journal-level licensing information.
+7. Verify the article-specific license and version.
+8. Record applicable usage restrictions.
+9. Retrieve article content only when authorized.
+10. Submit eligible content for AI-2 review.
+
+#### Direct EKB Scraping Decision
+
+A separate bulk EKB scraping script is not
+implemented at this stage.
+
+Reasons:
+
+- Publisher-specific access conditions vary.
+- Direct bulk acquisition permission has not
+  been established.
+- An authorized EKB bulk download API has not
+  been confirmed.
+- Selected publisher article pages were inaccessible
+  during the previous review.
+- Academic content may have article-specific
+  copyright restrictions.
+- Existing OpenAlex and Crossref scripts already
+  support automated candidate discovery.
+
+This decision does not establish that all automated
+EKB access is prohibited.
+
+Authorized direct retrieval may be implemented
+after applicable access conditions and permissions
+have been verified.
+
+#### Content Usage Policy
+
+| Usage | Project Decision |
+|---|---|
+| Bibliographic Metadata Retrieval | Supported subject to source terms |
+| DOI Verification | Supported |
+| Journal Discovery | Supported |
+| Abstract Availability Assessment | Supported |
+| Direct PDF Bulk Download | Deferred |
+| Abstract Redistribution | Pending rights verification |
+| Full-text Redistribution | Pending rights verification |
+| Similarity Corpus Production Use | Pending rights verification |
+| Embeddings | Pending compliance review |
+| External LLM Processing | Pending compliance review |
+
+Public accessibility does not independently
+establish permission to redistribute or process
+academic content.
+
+Journal-level license information is supporting
+evidence and must not automatically be applied
+to every historical article.
+
+#### Relationship with DA-01
+
+DA-01 provides a separate set of sample academic
+PDFs and gold-set candidate papers for team testing.
+
+The DA-01 paper list may be used as a supplementary
+reference for future source discovery and evaluation.
+
+DA-01 samples are not automatically incorporated
+into the DA-04 similarity corpus.
+
+A separate matching script is not required for
+the current DA-04 source study.
+
+#### Final Decision
+
+- OpenAlex is the primary candidate source for
+  academic abstract discovery.
+- Crossref is a supplementary metadata and DOI
+  verification source.
+- EKB is the original publisher-level reference
+  source for relevant Egyptian publications.
+- DOAJ is a supplementary journal-level licensing
+  reference.
+- Automated candidate discovery has been implemented
+  and tested.
+- Direct automated full-text acquisition remains
+  deferred pending permission verification.
+- Manual topical relevance evaluation remains pending.
+- Article-level and abstract rights verification
+  remain pending.
+- Production ingestion requires AI-2 review
+  and approval.
+
+#### References
+
+- https://www.ekb.eg/
+- https://journals.ekb.eg/
+- https://openalex.org/
+- https://www.crossref.org/documentation/retrieve-metadata/rest-api/
+- https://api.crossref.org/prefixes/10.21608/works
+- https://doaj.org/terms/
+- https://doaj.org/apply/copyright-and-licensing/
+
+Review Date: 2026-12-24.
+
 ## 7. Proposed Data Schemas
 
 ### 7.1 Quran Schema
 
 - Proposed Format: JSONL
+- Record Granularity: One record per ayah
+- Primary Source: Tanzil Project
+- Selected Edition: Simple 1.1
+- Selected Variant: With marks
+- Metadata Source: Tanzil Quran Metadata 1.0
 - Status: Pending AI-2 approval
 
 | Field | Data Type | Required | Description |
 |---|---|---|---|
-| record_id | String | Yes | Unique verse identifier |
+| record_id | String | Yes | Unique source-specific verse identifier |
 | surah_id | Integer | Yes | Surah number |
-| surah_name | String | Yes | Arabic surah name |
-| ayah_id | Integer | Yes | Verse number |
-| text | String | Yes | Original Quran text |
+| surah_name | String | No | Arabic surah name from metadata |
+| surah_name_en | String | No | English surah name |
+| ayah_id | Integer | Yes | Ayah number within the surah |
+| text | String | Yes | Original unmodified Quran text |
+| language | String | Yes | Arabic language code |
 | source | String | Yes | Tanzil Project |
-| source_url | String | Yes | Official source URL |
+| source_url | String | Yes | Official Quran text source URL |
 | edition | String | Yes | Quran text edition |
-| version | String | Yes | Dataset version |
-| license | String | Yes | Dataset license |
+| version | String | Yes | Quran text release version |
+| text_variant | String | Yes | Selected marks configuration |
+| license | String | Yes | Quran text license |
+| license_url | String | Yes | Official Quran text license URL |
+| copyright_notice | String | Yes | Original Tanzil copyright notice |
+| metadata_source | String | No | Metadata provider |
+| metadata_source_url | String | No | Official metadata source URL |
+| metadata_version | String | No | Metadata release version |
+| metadata_license | String | No | Separately verified metadata license |
+| rights_status | String | Yes | Use-specific rights assessment |
+| validation_status | String | Yes | Record validation status |
+| retrieved_at | String | Yes | Source acquisition timestamp |
 
-Unique key: (surah_id, ayah_id)
+#### Unique Identifier Strategy
+
+Unique key:
+
+(source, edition, version, text_variant, surah_id, ayah_id)
+
+#### Processing Requirements
+
+- Preserve the original Quran text without modification.
+- Preserve surah and ayah identifiers.
+- Retain source attribution and copyright notices.
+- Maintain source edition and variant information.
+- Keep Quran text and metadata licensing separate.
+- Represent unavailable or unverified metadata as null.
+- Enrich verse records only with verified metadata
+  and applicable usage permission.
+- Obtain AI-2 approval before production integration.
 
 ### 7.2 Hadith Schema
 
@@ -2299,7 +3346,13 @@ Unique key: (surah_id, ayah_id)
 | version | String | No | Dataset version |
 | database_license | String | No | Database license |
 | content_license | String | No | Content license |
-| license_url | String | Yes | Applicable license URL |
+| database_license_url | String | No | Database license reference |
+| content_license_url | String | No | Content license reference |
+| upstream_source | String | No | Original data provider |
+| upstream_source_url | String | No | Original provider URL |
+| rights_status | String | Yes | Use-specific rights assessment |
+| validation_status | String | Yes | Data validation status |
+| retrieved_at | String | Yes | Source acquisition timestamp |
 
 Unique key: record_id
 
@@ -2313,6 +3366,16 @@ Use the non-diacritized variant for search.
 
 Missing information must be represented as null
 rather than inferred.
+
+The collection field is required for Open-Hadith-Data
+records but may be null for supplementary sources
+where the collection is not identified.
+
+Declared downstream licenses must be distinguished
+from verified upstream content rights.
+
+The JSONL schema is proposed but dataset conversion
+and production ingestion have not been completed.
 
 ### 7.3 Egyptian Legal Data Schema
 
@@ -2505,6 +3568,7 @@ to AI-2 approval.
 | first_page | String | No | First published page |
 | last_page | String | No | Last published page |
 | language | String | No | Language code |
+| category | String | No | Candidate research category |
 | work_type | String | No | Normalized academic work type |
 | abstract | String | No | Original or reconstructed abstract |
 | abstract_source | String | No | Source of the abstract |
@@ -2526,6 +3590,7 @@ to AI-2 approval.
 | metadata_license_url | String | No | Metadata license reference |
 | journal_license | String | No | Reported journal-level license |
 | abstract_license | String | No | Applicable abstract license |
+| abstract_license_url | String | No | Abstract license evidence URL |
 | content_license | String | No | Reported article-specific content license |
 | content_license_url | String | No | Article-specific license reference |
 | license_evidence_url | String | No | Source supporting the license assessment |
@@ -2686,6 +3751,7 @@ remain subject to AI-2 approval.
 
 #### Example Academic Record
 
+```json
 {
   "record_id": "doi:10.21608/jlaw.2023.325208",
   "openalex_id": "W4388612678",
@@ -2705,6 +3771,9 @@ remain subject to AI-2 approval.
   "first_page": "1779",
   "last_page": "1802",
   "language": "ar",
+  "category": null,
+  "abstract_license": null,
+  "abstract_license_url": null,
   "work_type": "journal-article",
   "is_retracted": false,
   "is_open_access": true,
@@ -2738,27 +3807,144 @@ remain subject to AI-2 approval.
   ],
   "retrieved_at": "2026-12-23"
 }
+```
 
+### 7.6 OpenITI Catalog Schema
+
+- Proposed Format: JSONL
+- Record Granularity: One digital version
+- Status: Pending AI-2 approval
+
+| Field | Data Type | Required | Description |
+|---|---|---|---|
+| version_uri | String | Yes | Unique OpenITI digital version identifier |
+| book_uri | String | No | Identifier of the underlying book |
+| title_ar | String | No | Original Arabic title |
+| title_lat | String | No | Transliterated title |
+| author_ar | String | No | Original Arabic author name |
+| author_lat | String | No | Transliterated author name |
+| source_date | String | No | Original OpenITI catalog date |
+| author_death_year_ah | Integer | No | Independently verified author death year |
+| language | String | Yes | Original catalog language code |
+| version_status | String | No | Primary or secondary version |
+| edition_info | String | No | Original edition information |
+| source_url | String | Yes | Official catalog source |
+| corpus_release | String | Yes | OpenITI release version |
+| metadata_license | String | No | Applicable metadata license |
+| rights_status | String | Yes | Rights assessment status |
+| validation_status | String | Yes | Record validation status |
+
+Unique key: version_uri
+
+The original catalog date must be preserved
+without assuming it represents a verified
+author death year.
+
+Missing metadata must be represented as null.
+
+Catalog records must remain separate from
+full-text jurisprudence passages.
 
 ## 8. Risks and Limitations
 
 | Risk ID | Description | Severity | Mitigation | Status |
 |---|---|---|---|---|
-| HAD-LIC-01 | Unverified upstream content rights for Open-Hadith-Data | High (proposed) | Obtain rights-holder permission or evaluate a clearly licensed alternative | Open |
-| LAW-LIC-01 | Unverified upstream rights for the 479-record dataset | High (proposed) | Verify original sources and applicable rights | Open |
-| LAW-VER-01 | Outdated or future-effective legal versions | High (proposed) | Verify amendments and effective dates | Open |
-| LAW-DQ-01 | Duplicate legal texts under different titles | Medium (proposed) | Resolve duplicates during data cleaning | Open |
-| LAW-TOK-01 | Unverified token counting method | Medium (proposed) | Recalculate using the selected tokenizer | Open |
-| LAW-ACC-01 | WIPO Lex restrictions on bulk extraction | High (proposed) | Restrict use to permitted reference verification | Open |
-| FIQH-LIC-01 | Upstream redistribution rights remain unverified | High | Verify digital source and edition-specific permissions |
-| FIQH-LIC-02 | OpenITI non-commercial restrictions may conflict with commercial deployment | High | Restrict use or obtain additional permission |
-| FIQH-LIC-03 | Al-Majmu contains a modern continuation with unresolved rights | High | Separate contributions and exclude uncleared content |
-| FIQH-DQ-01 | Repeated and missing page markers in candidate texts | Medium | Compare against authoritative printed editions |
-| FIQH-DQ-02 | Multiple authors and continuations within the same book | High | Implement passage-level authorship attribution |
-| FIQH-COV-01 | Balanced book counts do not guarantee comprehensive topic coverage | Medium | Evaluate coverage against academic paper citations |
+| QUR-LIC-01 | Quran metadata-specific rights remain unverified | High | Verify metadata permissions separately from Quran text | Open |
+| QUR-TXT-01 | Quran text modification may violate publisher conditions | High | Preserve the original text and copyright notice | Open |
+| HAD-LIC-01 | Unverified upstream rights for Open-Hadith-Data | High | Obtain permission or identify a clearly licensed alternative | Open |
+| HAD-LIC-02 | HadeethEnc Arabic content reuse permissions require review | High | Verify publisher-specific terms for the intended use | Open |
+| HAD-COV-01 | Collection completeness and numbering remain unverified | High | Compare with authoritative hadith editions | Open |
+| LAW-LIC-01 | Unverified upstream rights for the 479-record dataset | High | Verify original sources and applicable rights | Open |
+| LAW-VER-01 | Outdated or future-effective legal versions | High | Verify amendments and effective dates | Open |
+| LAW-DQ-01 | Duplicate legal texts under different titles | Medium | Review duplicates before data cleaning | Open |
+| LAW-TOK-01 | Unverified token counting method | Medium | Recalculate using the selected tokenizer | Open |
+| LAW-ACC-01 | WIPO Lex restrictions on bulk extraction | High | Restrict use to permitted reference verification | Open |
+| FIQH-LIC-01 | Upstream redistribution rights remain unverified | High | Verify digital source and edition-specific permissions | Open |
+| FIQH-LIC-02 | OpenITI non-commercial restrictions may conflict with deployment | High | Restrict use or obtain additional permission | Open |
+| FIQH-LIC-03 | Al-Majmu contains a modern continuation with unresolved rights | High | Separate contributions and exclude uncleared content | Open |
+| FIQH-DQ-01 | Repeated and missing page markers | Medium | Compare against authoritative printed editions | Open |
+| FIQH-DQ-02 | Multiple authors and continuations within the same book | High | Implement passage-level authorship attribution | Open |
+| FIQH-COV-01 | Balanced book counts do not guarantee comprehensive coverage | Medium | Evaluate coverage against academic paper citations | Open |
+| CAT-LIC-01 | OpenITI catalog-specific rights remain unverified | High | Verify the metadata file's applicable license | Open |
+| CAT-DQ-01 | Missing bibliographic fields and uncertain date interpretation | Medium | Preserve null values and verify author dates | Open |
+| ACAD-LIC-01 | Abstract reuse rights remain unverified | High | Verify article-level and abstract-level permissions | Open |
+| ACAD-LIC-02 | Journal licenses may not apply to historical articles | High | Verify publication-specific licensing evidence | Open |
+| ACAD-REL-01 | Candidate topics may contain irrelevant articles | Medium | Perform stratified manual relevance evaluation | Open |
+| ACAD-LANG-01 | Arabic language screening is heuristic | Medium | Review flagged records manually | Open |
+| ACAD-DQ-01 | Missing DOIs and repeated titles | Medium | Perform bibliographic matching and verification | Open |
+| EKB-ACC-01 | Direct publisher access and bulk acquisition rights remain unresolved | High | Use documented APIs and seek permission where required | Open |
+
+All risk severity assignments are proposed
+and remain subject to project review.
 
 
 ## 9. AI-2 Review and Approval
 
 - Schema review: Pending.
 - AI-2 approval: Pending.
+
+## 10. Consolidated Source Decisions
+
+| Data Category | Preferred Candidate | Format and Size | Declared License | Decision |
+|---|---|---|---|---|
+| Academic Abstracts | OpenAlex | JSONL, 10000 candidates, 51.17 MB | CC0 metadata; content-specific rights | Candidate corpus retained; content rights pending |
+| EKB Metadata | Crossref | JSONL, 195 records, 229904 bytes | Generally reusable metadata; separate abstract rights | Supplementary metadata source |
+| Quran | Tanzil Simple 1.1 | TXT, 6236 verses, 1353105 bytes | CC BY 3.0 with Tanzil conditions | Preferred text source, subject to compliance |
+| Quran Metadata | Tanzil Metadata 1.0 | XML, 77234 bytes | Pending verification | Candidate metadata source |
+| Hadith Collections | Open-Hadith-Data | CSV, 9 collections, 39.85 MB archive | Declared ODbL 1.0 and DbCL 1.0 | Technically suitable; upstream rights unresolved |
+| Supplementary Hadith | HadeethEnc | CSV, 3582 records, 10.45 MB | Publisher-specific terms | Supplementary candidate |
+| Egyptian Laws | Sukuna404 Egyptian Laws Dataset | Parquet, 479 records, 8.02 MB | Declared MIT | Candidate only; official versions and provenance pending |
+| Heritage Catalog | OpenITI 2025.1.9 | TSV, 14107 version records, 12.09 MB | Corpus CC BY-NC-SA 4.0; metadata rights pending | Preferred catalog candidate |
+| Fiqh Texts | OpenITI and existing local files | OpenITI mARkdown/TXT, 12 candidate books | Declared corpus license; upstream rights pending | Candidate reference collection |
+
+### 10.1 Source Alternatives and Usage Decisions
+
+| Data Category | Source Reference | Storage and Redistribution Decision | Alternative or Supplementary Source |
+|---|---|---|---|
+| Academic Papers | https://openalex.org/ | Separate bibliographic metadata from content requiring rights clearance | Crossref, EKB and DOAJ |
+| Quran | https://tanzil.net/download/ | Verbatim storage and redistribution subject to published conditions | Other official Tanzil text editions |
+| Quran Metadata | https://tanzil.net/docs/Quran_Metadata | Redistribution and production usage pending verification | Independently verified bibliographic metadata |
+| Hadith | https://github.com/mhashim6/Open-Hadith-Data | Production use and redistribution deferred pending upstream clearance | HadeethEnc as supplementary source; fully cleared nine-book alternative still required |
+| Egyptian Laws | https://huggingface.co/datasets/Sukuna404/egyptian_laws_dataset | Candidate evaluation only; production and redistribution pending | Official legal documents, Manshurat and targeted WIPO Lex verification |
+| OpenITI Catalog | https://zenodo.org/records/17767721 | Metadata retained for evaluation; redistribution rights pending | Official OpenITI repository metadata |
+| Fiqh Texts | https://openiti.org/ | Subject to applicable non-commercial, attribution, share-alike and upstream rights conditions | Verified editions with appropriate reuse permissions |
+
+### 10.2 Automation Status
+
+| Source | Script Status |
+|---|---|
+| OpenAlex | Implemented and executed |
+| Crossref | Implemented and executed |
+| Tanzil Quran | Implemented and executed |
+| Tanzil Metadata | Implemented and executed |
+| HadeethEnc | Implemented and executed |
+| OpenITI Catalog | Implemented and executed |
+| Open-Hadith-Data | Local validation executed; pinned remote download untested |
+| Egyptian Laws | Local validation executed; pinned remote download untested |
+| Direct EKB Bulk Acquisition | Deferred pending permission verification |
+
+### 10.3 Deliverable Status
+
+The source study, candidate datasets, acquisition
+scripts, validation reports, and proposed schemas
+have been prepared.
+
+The initial quantitative target of 10000 candidate
+Arabic abstracts has been achieved.
+
+The following requirements remain open:
+
+- Independent topical relevance evaluation and filter refinement following the completed 40-record AI-assisted pilot.
+- Abstract-level content rights verification.
+- Selection or clearance of a suitable nine-collection
+  hadith dataset.
+- Official provenance and currency verification
+  of Egyptian legal records.
+- Remaining authorized remote acquisition tests.
+- OpenITI metadata and upstream text rights verification.
+- AI-2 schema review and project approval.
+
+This deliverable is ready for initial project review,
+not final production adoption.
+
+Review Date: 2026-12-24.
